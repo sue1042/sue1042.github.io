@@ -79,7 +79,7 @@ h2{font-size:clamp(27px,3.5vw,40px);line-height:1.12;letter-spacing:-.035em;marg
 
 /* About */
 .about-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:46px;align-items:start}
-.profile-card{background:var(--ivory);border:1px solid var(--line);border-radius:22px;padding:28px 24px;text-align:center;box-shadow:var(--shadow)}
+.profile-card{background:var(--ivory);border:1px solid var(--line);border-radius:22px;padding:22px 22px 24px;text-align:center;box-shadow:var(--shadow)}
 .monogram{width:132px;height:132px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(145deg,#347bb5,#17283e);color:#fff;display:grid;place-items:center;font-size:38px;font-weight:800;letter-spacing:.04em;border:5px solid #fff;box-shadow:0 10px 24px rgba(23,40,62,.22),0 0 0 1px var(--line)}
 .profile-card .name{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .profile-card .role{font-size:14.5px;color:var(--muted);margin-top:2px}
@@ -89,6 +89,22 @@ h2{font-size:clamp(27px,3.5vw,40px);line-height:1.12;letter-spacing:-.035em;marg
 .lang-chips span{background:#e0f1fa;color:#295679;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700}
 .superprof-rate{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13.5px;font-weight:750;color:#3d5468}
 .superprof-rate .star{color:#e0a01a}
+.intro-video{position:relative;width:100%;max-width:260px;margin:0 auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#231820;box-shadow:0 10px 24px rgba(23,40,62,.22),0 0 0 1px var(--line)}
+.intro-video-link{position:absolute;inset:0;display:block;border-radius:18px}
+.intro-video-link img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.intro-video .play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(23,40,62,.82);border:2px solid rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:background .15s,transform .15s}
+.intro-video .play-btn::before{content:"";display:block;margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.intro-video-link:hover .play-btn{background:var(--blue);transform:translate(-50%,-50%) scale(1.07)}
+.intro-video-link:focus-visible{outline:none}
+.intro-video:has(.intro-video-link:focus-visible){outline:3px solid #2266a0;outline-offset:3px}
+.intro-video .video-time{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:11.5px;font-weight:750;line-height:1.2;padding:3px 7px;border-radius:6px;letter-spacing:.02em}
+.intro-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.video-caption{margin-top:11px;font-size:13px;line-height:1.45;color:var(--muted)}
+.video-open{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--blue-deep);border-bottom:1px solid transparent}
+.video-open:hover{border-bottom-color:var(--blue-deep)}
+.profile-id{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);text-align:left}
+.profile-id .monogram{width:62px;height:62px;margin:0;font-size:19px;border-width:3px;flex:none;letter-spacing:.03em}
+.profile-id .name{font-size:22px}
 .about-text{display:grid;gap:16px;font-size:17px;color:#2f4559;line-height:1.68}
 .quote{background:var(--ivory);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px 16px 16px 8px;padding:20px 24px;box-shadow:var(--shadow)}
 .quote p{font-size:17.5px;font-style:italic;line-height:1.6;color:var(--ink)}
@@ -290,9 +306,22 @@ h2{font-size:clamp(27px,3.5vw,40px);line-height:1.12;letter-spacing:-.035em;marg
       <div class="about-grid">
         <!-- Profilfoto: <img class="profile-photo" src="DEIN_BILD.jpg" alt="SUE"> statt .monogram einsetzen; .monogram dann entfernen. -->
         <aside class="profile-card" aria-label="Kurzprofil SUE">
-          <div class="monogram" aria-hidden="true">SUE</div>
-          <p class="name">SUE</p>
-          <p class="role">Koreanisch-Lehrerin</p>
+          <!-- Click-to-play: ohne JavaScript öffnet der Link das Video auf YouTube. -->
+          <div class="intro-video" data-video-id="szfMHawkSw4">
+            <a class="intro-video-link" href="https://www.youtube.com/shorts/szfMHawkSw4" target="_blank" rel="noopener" aria-label="Kurzes Vorstellungsvideo von SUE auf YouTube ansehen – auf Koreanisch, 1:18">
+              <img src="https://i.ytimg.com/vi/szfMHawkSw4/oar2.jpg" alt="Vorschaubild des Vorstellungsvideos: SUE vor einer Tafel mit koreanischen Schriftzeichen" width="1080" height="1920" loading="lazy" decoding="async">
+              <span class="play-btn" aria-hidden="true"></span>
+              <span class="video-time" aria-hidden="true">1:18</span>
+            </a>
+          </div>
+          <p class="video-caption">Kurzes Vorstellungsvideo – auf Koreanisch, 1:18<br><a class="video-open" href="https://www.youtube.com/shorts/szfMHawkSw4" target="_blank" rel="noopener">Auf YouTube öffnen ↗</a></p>
+          <div class="profile-id">
+            <div class="monogram" aria-hidden="true">SUE</div>
+            <div>
+              <p class="name">SUE</p>
+              <p class="role">Koreanisch-Lehrerin</p>
+            </div>
+          </div>
           <div class="profile-meta">
             <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Aus Busan, Südkorea</p>
             <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>Lebt in Wetzikon, Kanton Zürich</p>
@@ -303,8 +332,9 @@ h2{font-size:clamp(27px,3.5vw,40px);line-height:1.12;letter-spacing:-.035em;marg
           <p class="superprof-rate"><span class="star" aria-hidden="true">★</span> 5.0 auf Superprof</p>
         </aside>
         <div class="about-text">
-          <p>Ich komme aus Busan in Südkorea und lebe heute in Wetzikon im Kanton Zürich. Viele Jahre habe ich in Japan gelebt und dort Koreanisch unterrichtet – unter anderem als Koreanisch-Lehrerin bei Berlitz.</p>
-          <p>Koreanisch ist meine Muttersprache, und ich spreche auch Japanisch und Deutsch. So erkläre ich dir die Grammatik auf Deutsch und übe mit dir echte Gespräche – vom ersten <span lang="ko">안녕하세요</span> bis zu K-Dramen und K-Pop.</p>
+          <p>Ich komme aus Busan in Südkorea und lebe heute in Wetzikon im Kanton Zürich. Schon seit meinem Studium unterrichte ich Koreanisch – viele Jahre davon in Japan, unter anderem als Koreanisch-Lehrerin bei Berlitz.</p>
+          <p>Koreanisch ist meine Muttersprache, und ich spreche auch Japanisch und Deutsch. Weil ich beide Sprachen selbst erst lernen musste, kenne ich die Stellen, an denen Lernende hängen bleiben. So erkläre ich dir die Grammatik auf Deutsch und übe mit dir echte Gespräche – vom ersten <span lang="ko">안녕하세요</span> bis zu K-Dramen und K-Pop.</p>
+          <p>Du möchtest ein TOPIK-Zertifikat? Ich bereite dich auf alle Stufen vor – von TOPIK 1 bis 6 (TOPIK I und II). Mehrere meiner Schülerinnen und Schüler haben die Prüfung bereits bestanden.</p>
           <p>Ich unterrichte Kinder, Jugendliche und Erwachsene, Anfänger genauso wie Fortgeschrittene. Weil ich meine Materialien selbst gestalte – Comics, Bildkarten, Dialoge –, lernst du mit Dingen, die wirklich zu dir passen.</p>
           <blockquote class="quote">
             <p>„Perfekt! Suhyon ist eine sehr gute Lehrerin, die einen motiviert und Freude am Lernen vermittelt. Sie passt sich an mein Level an. Es macht wirklich Spass…“</p>
@@ -576,5 +606,27 @@ h2{font-size:clamp(27px,3.5vw,40px);line-height:1.12;letter-spacing:-.035em;marg
     <span>© 2026 SUE</span>
   </div>
 </footer>
+<script>
+(function(){
+  var box=document.querySelector('.intro-video');
+  if(!box)return;
+  var link=box.querySelector('.intro-video-link');
+  if(!link)return;
+  link.addEventListener('click',function(e){
+    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    var id=box.getAttribute('data-video-id')||'szfMHawkSw4';
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1';
+    f.title='Vorstellungsvideo: Koreanisch mit SUE';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen=true;
+    f.setAttribute('loading','eager');
+    box.classList.add('is-playing');
+    box.replaceChild(f,link);
+    f.focus();
+  });
+})();
+</script>
 </body>
 </html>
