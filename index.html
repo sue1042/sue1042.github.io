@@ -103,7 +103,7 @@ h2{font-size:clamp(27px,3.5vw,40px);line-height:1.12;letter-spacing:-.035em;marg
 .video-open{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--blue-deep);border-bottom:1px solid transparent}
 .video-open:hover{border-bottom-color:var(--blue-deep)}
 .profile-id{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);text-align:left}
-.profile-id .monogram{width:62px;height:62px;margin:0;font-size:19px;border-width:3px;flex:none;letter-spacing:.03em}
+.profile-id .avatar{width:92px;height:92px;flex:none;display:block;border-radius:50%;object-fit:cover;object-position:center 20%;background:var(--sky-soft);border:4px solid #fff;box-shadow:0 8px 18px rgba(23,40,62,.18),0 0 0 1px var(--line)}
 .profile-id .name{font-size:22px}
 .about-text{display:grid;gap:16px;font-size:17px;color:#2f4559;line-height:1.68}
 .quote{background:var(--ivory);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px 16px 16px 8px;padding:20px 24px;box-shadow:var(--shadow)}
@@ -304,7 +304,7 @@ h2{font-size:clamp(27px,3.5vw,40px);line-height:1.12;letter-spacing:-.035em;marg
         <h2 id="about-title">Hallo, ich bin SUE.</h2>
       </div>
       <div class="about-grid">
-        <!-- Profilfoto: <img class="profile-photo" src="DEIN_BILD.jpg" alt="SUE"> statt .monogram einsetzen; .monogram dann entfernen. -->
+        <!-- Profilbild: Aquarell-Porträt von SUE (assets/sue-avatar.jpg, 480×480). -->
         <aside class="profile-card" aria-label="Kurzprofil SUE">
           <!-- Click-to-play: ohne JavaScript öffnet der Link das Video auf YouTube. -->
           <div class="intro-video" data-video-id="szfMHawkSw4">
@@ -316,7 +316,7 @@ h2{font-size:clamp(27px,3.5vw,40px);line-height:1.12;letter-spacing:-.035em;marg
           </div>
           <p class="video-caption">Kurzes Vorstellungsvideo – auf Koreanisch, 1:18<br><a class="video-open" href="https://www.youtube.com/shorts/szfMHawkSw4" target="_blank" rel="noopener">Auf YouTube öffnen ↗</a></p>
           <div class="profile-id">
-            <div class="monogram" aria-hidden="true">SUE</div>
+            <img class="avatar" src="assets/sue-avatar.jpg" alt="Porträt von SUE – Aquarell-Illustration" width="480" height="480" loading="lazy" decoding="async">
             <div>
               <p class="name">SUE</p>
               <p class="role">Koreanisch-Lehrerin</p>
